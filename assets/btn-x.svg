@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="40" viewBox="0 0 125 40" role="img" aria-label="X / Twitter">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.34"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.50"/>
+    </linearGradient>
+    <filter id="frost" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.22 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <style>
+    .base { fill: #8b949e; fill-opacity: 0.36; }
+    .label { fill: #fff; font: 600 14px -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    @media (prefers-color-scheme: light) { .base { fill: #57606a; fill-opacity: 0.85; } }
+  </style>
+  <rect class="base" x="1" y="1" width="123" height="38" rx="11"/>
+  <rect x="1" y="1" width="123" height="38" rx="11" fill="#fff" filter="url(#frost)"/>
+  <rect x="1" y="1" width="123" height="38" rx="11" fill="url(#sheen)"/>
+  <rect x="1" y="1" width="123" height="38" rx="11" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <g transform="translate(15 12) scale(0.6667)"><path fill="#fff" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></g>
+  <text class="label" x="39" y="25" textLength="70" lengthAdjust="spacing">X / Twitter</text>
+</svg>
