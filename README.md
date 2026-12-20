@@ -1,3 +1,7 @@
+<!-- Banner image, 5:2 ratio (for example 1000 x 400 or 1500 x 600).
+     To use your own: upload it to the assets folder and change the file name below. -->
+![Banner](assets/banner.svg)
+
 # Hi, I'm Pierre 👋
 
 <!-- One or two sentences about who you are and what you do. -->
