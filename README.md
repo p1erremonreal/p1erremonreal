@@ -8,12 +8,11 @@
 
 - 🔭 I'm currently working on **...**
 - 🌱 I'm currently learning **...**
-- 💬 Ask me about **...**
 - 📍 Based in California
 
 ## Get in touch
 
 <!-- Add the links you want to share, and delete the rest. -->
-- Website: ...
-- LinkedIn: ...
-- X / Twitter: ...
+- Website: https://pierremonreal.com
+- Linkedin: https://www.linkedin.com/in/pierluigi-monreal-b92811295/
+- X / Twitter: https://x.com/p1erremonreal
