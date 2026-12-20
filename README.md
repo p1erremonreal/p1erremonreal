@@ -5,7 +5,7 @@
 - I'm currently working on **Barter**, a marketplace for AI native users
 - Prev. cs + econ @ sjsu & solana school (cohort 1 & 2)
 - Interested in blockchain, applied AI, software, consumer products
-- Based in California
+- Based in SF, CA
 
 ## Get in touch
 
