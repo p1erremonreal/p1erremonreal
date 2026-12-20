@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" role="img" aria-label="Image placeholder, 5:2">
+  <rect width="1000" height="400" fill="#8b949e" fill-opacity="0.15"/>
+  <rect x="8" y="8" width="984" height="384" rx="12" fill="none" stroke="#8b949e" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="500" y="190" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" fill="#8b949e">Image placeholder</text>
+  <text x="500" y="240" text-anchor="middle" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" fill="#8b949e">5:2 · 1000 × 400</text>
+</svg>
