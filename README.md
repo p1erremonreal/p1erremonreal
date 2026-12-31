@@ -8,6 +8,7 @@ about me:
 - based in san francisco bay area, ca
 
 you can find me here
+
 [![personal site](assets/btn-site.svg)](https://pierremonreal.com)
 [![linkedin](assets/btn-linkedin.svg)](https://www.linkedin.com/in/pierluigi-monreal-b92811295/)
 [![x / twitter](assets/btn-x.svg)](https://x.com/p1erremonreal)
