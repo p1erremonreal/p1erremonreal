@@ -16,8 +16,9 @@ QUERY = """query($login: String!) { user(login: $login) { contributionsCollectio
 LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
 
 # look
-W, PAD, RADIUS = 480, 24, 28
-STAT_X = [24, 136, 238, 355]  # spaced to the width of each label
+W, PAD, RADIUS = 960, 24, 28
+STAT_X = [24, 293, 525, 755]  # spaced to the width of each stat
+TOP, BOTTOM = 60, 17  # grid position: stats and months sit above it
 EMPTY, SHADES = "#1f1f1f", ["#5a5a5a", "#8c8c8c", "#c4c4c4", "#ffffff"]
 FONT = "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif"
 
@@ -83,14 +84,14 @@ def render(cal):
     pitch = (W - 2 * PAD) / len(weeks)
     cell = pitch * 0.8
     pitch = (W - 2 * PAD - cell) / (len(weeks) - 1)
-    top = 114
-    height = round(top + 6 * pitch + cell + PAD)
+    top = TOP
+    height = round(top + 6 * pitch + cell + BOTTOM)
 
     out = []
     for x, (value, label, emoji) in zip(STAT_X, stats):
-        out.append(f'<text class="n" x="{x:g}" y="48">{value}</text><text class="l" x="{x:g}" y="72">{emoji} {label}</text>')
+        out.append(f'<text class="n" x="{x:g}" y="36">{value}<tspan class="l" dx="8">{emoji}<tspan dx="6">{label}</tspan></tspan></text>')
     for col, month in month_labels(weeks):
-        out.append(f'<text class="m" x="{PAD + col * pitch:.1f}" y="{top - 8}">{month}</text>')
+        out.append(f'<text class="m" x="{PAD + col * pitch:.1f}" y="{top - 7}">{month}</text>')
 
     empty, lit = [], []
     for col, week in enumerate(weeks):
@@ -99,7 +100,7 @@ def render(cal):
         rects = ""
         for d in week["contributionDays"]:
             y, level = top + d["weekday"] * pitch, LEVELS.index(d["contributionLevel"])
-            box = f'x="{x:.2f}" y="{y:.2f}" width="{cell:.2f}" height="{cell:.2f}" rx="1.5"'
+            box = f'x="{x:.2f}" y="{y:.2f}" width="{cell:.2f}" height="{cell:.2f}" rx="3"'
             rects += f"<rect {box}/>"
             if level:
                 lit.append(f'<rect class="c c{level}" {box} style="animation-delay:{at + d["weekday"] * ROW_LAG:.2f}s"/>')
@@ -116,9 +117,9 @@ def render(cal):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="GitHub activity in the last year: {label}">
 <style>
 text{{font-family:{FONT}}}
-.n{{fill:#fff;font-size:28px;font-weight:600;letter-spacing:-.3px}}
-.l{{fill:#a0a0a0;font-size:12px}}
-.m{{fill:#8a8a8a;font-size:10px}}
+.n{{fill:#fff;font-size:24px;font-weight:600;letter-spacing:-.3px}}
+.l{{fill:#a0a0a0;font-size:15px;font-weight:400;letter-spacing:0}}
+.m{{fill:#8a8a8a;font-size:11px}}
 .e{{fill:{EMPTY};animation:e {LOOP}s ease-out infinite}}
 .c{{transform-box:fill-box;transform-origin:center;animation-duration:{LOOP}s;animation-timing-function:ease-out;animation-iteration-count:infinite}}
 {pops}

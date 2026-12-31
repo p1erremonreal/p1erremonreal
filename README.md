@@ -1,7 +1,3 @@
-<p align="left">
-  <img src="assets/hr-diagram.png" width="100%" alt="Hertzsprung-Russell diagram: stars plotted by surface temperature and luminosity">
-</p>
-
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-hey-dark.svg"><img src="assets/title-hey-light.svg" alt="hey i'm pierre 👋" align="top"></picture>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-about-dark.svg"><img src="assets/title-about-light.svg" alt="about me" align="top"></picture>
