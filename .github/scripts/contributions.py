@@ -17,6 +17,7 @@ LEVELS = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH
 
 # look
 W, PAD, RADIUS = 480, 24, 28
+STAT_X = [24, 136, 238, 355]  # spaced to the width of each label
 EMPTY, SHADES = "#1f1f1f", ["#5a5a5a", "#8c8c8c", "#c4c4c4", "#ffffff"]
 FONT = "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Helvetica, Arial, sans-serif"
 
@@ -73,10 +74,10 @@ def render(cal):
     active = [d["contributionLevel"] != "NONE" for d in days]
     current, longest = streaks(active)
     stats = [
-        (f"{cal['totalContributions']:,}", "contributions"),
-        (f"{sum(active):,}", "active days"),
-        (f"{current:,}", "current streak"),
-        (f"{longest:,}", "longest streak"),
+        (f"{cal['totalContributions']:,}", "contributions", "📈"),
+        (f"{sum(active):,}", "active days", "📅"),
+        (f"{current:,}", "current streak", "🔥"),
+        (f"{longest:,}", "longest streak", "🏆"),
     ]
 
     pitch = (W - 2 * PAD) / len(weeks)
@@ -86,9 +87,8 @@ def render(cal):
     height = round(top + 6 * pitch + cell + PAD)
 
     out = []
-    for i, (value, label) in enumerate(stats):
-        x = PAD + i * (W - 2 * PAD) / len(stats)
-        out.append(f'<text class="n" x="{x:g}" y="50">{value}</text><text class="l" x="{x:g}" y="68">{label}</text>')
+    for x, (value, label, emoji) in zip(STAT_X, stats):
+        out.append(f'<text class="n" x="{x:g}" y="48">{value}</text><text class="l" x="{x:g}" y="72">{emoji} {label}</text>')
     for col, month in month_labels(weeks):
         out.append(f'<text class="m" x="{PAD + col * pitch:.1f}" y="{top - 8}">{month}</text>')
 
@@ -112,7 +112,7 @@ def render(cal):
         f"22%,100%{{transform:scale(1);fill:{s}}}}}"
         for i, s in enumerate(SHADES, 1)
     )
-    label = ", ".join(f"{v} {l}" for v, l in stats)
+    label = ", ".join(f"{v} {l}" for v, l, _ in stats)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 0 {W} {height}" role="img" aria-label="GitHub activity in the last year: {label}">
 <style>
 text{{font-family:{FONT}}}
