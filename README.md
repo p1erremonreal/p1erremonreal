@@ -13,4 +13,12 @@
 [![linkedin](assets/btn-linkedin.svg)](https://www.linkedin.com/in/pierluigi-monreal-b92811295/)
 [![x / twitter](assets/btn-x.svg)](https://x.com/p1erremonreal)
 
+<p align="left">
+  <img src="assets/hr-diagram.png" width="480" alt="Hertzsprung-Russell diagram: stars plotted by surface temperature and luminosity">
+</p>
+
+<p align="left">
+  <img src="assets/contributions.svg" width="480" alt="animated graph of pierre's github contributions over the last year, with totals and streaks">
+</p>
+
 last updated: 12/31/26
