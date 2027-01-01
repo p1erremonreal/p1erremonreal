@@ -3,7 +3,6 @@ hey i'm pierre
 about me:
 
 - i'm currently working on **Barter**, a marketplace in the AI economy + researching applied ai and its relation with productivity in creative work, software engineering, and data science with my own r&d factory.
-- i was previously at sjsu & solana school (cohort 1 & 2)
 - i'm interested in agentic payments & stablecoins, applied AI, software, consumer products, and UX/UI design.
 - based in san francisco bay area, ca
 
